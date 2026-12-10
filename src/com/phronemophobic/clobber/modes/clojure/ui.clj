@@ -584,9 +584,9 @@
               (let [first-child (.getNamedChild parent-coll 0)]
                 (when (= "sym_lit" (.getType first-child))
                   (let [sym (util/node->str rope first-child)
-                        arglists (evaluator/arglist evaluator {:sym sym})
-
-                        cursor-index
+                        arglists (evaluator/arglist evaluator {:sym sym})]
+                    (when arglists
+                      (let [cursor-index
                             (loop [index 1]
                               (if (>= index named-child-count)
                                 (dec index)
@@ -619,9 +619,9 @@
                                ps
                                nil
                                {:paragraph-style/text-style (:base-style editor)})]
-                    (dispatch! :update $editor
-                               (fn [editor]
-                                 (assoc-in editor [:status :status] p))))))))
+                        (dispatch! :update $editor
+                                   (fn [editor]
+                                     (assoc-in editor [:status :status] p))))))))))
           ;; else, remove arglist
           (when (-> editor :status :status)
             (dispatch! :update $editor
