@@ -764,6 +764,9 @@
           (let [msg (async/<!! ch)
                 editor (:editor msg)
 
+                viewport-changed? (not= (:viewport editor)
+                                        (:viewport last-editor))
+
                 rope-or-cursor-changed?
                 (not= (select-keys editor [:rope :cursor]) 
                       (select-keys last-editor [:rope :cursor]))]
@@ -780,6 +783,7 @@
               (update-instarepl msg))
            
             (when (or rope-or-cursor-changed?
+                      viewport-changed?
                       ;; there's probably a better way to do this
                       (and (= {} (::completion editor))
                            (not (::completion last-editor))))
