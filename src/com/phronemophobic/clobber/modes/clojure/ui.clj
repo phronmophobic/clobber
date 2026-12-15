@@ -1169,9 +1169,9 @@
                                             (para/paragraph view nil {:paragraph-style/text-style (:base-style editor)})
                                             view)]
                            (ui/translate 0
-                                         (- height 8 (ui/height status-bar))
+                                         height
                                          status-bar))))
-          
+
           body [(when focused?
                   (util.ui/cursor-view rope para (:cursor editor)))
                 paren-highlight-view
@@ -1185,8 +1185,13 @@
           
           width (:width editor)
           height (-> editor :viewport :text-height)
+          ;; this is messy
+          ;; todo: cleanup
           body (if (and width height)
-                 (ui/fixed-bounds [width height]
+                 (ui/fixed-bounds [width (+ height
+                                            (-> editor
+                                                :base-style
+                                                :text-style/font-size))]
                                   body)
                  body)]
       (dnd/on-drop
