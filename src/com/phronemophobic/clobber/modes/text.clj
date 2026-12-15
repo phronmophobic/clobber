@@ -1920,7 +1920,7 @@
                  editor)]
     (dissoc editor ::search)))
 
-(defn editor-finish-search-forward [editor]
+(defn editor-finish-search [editor]
   (if-let [last-search-state (::search editor)]
     (let [last-search (:query last-search-state)
           editor (-> editor

@@ -433,7 +433,7 @@
      (fn [m]
        [[update-editor-intent {:editor editor
                                :$editor $editor
-                               :op #'text-mode/editor-finish-search-forward}]])
+                               :op #'text-mode/editor-finish-search}]])
      ::repeat-search-forward
      (fn [m]
        [[update-editor-intent {:editor editor
@@ -849,7 +849,7 @@
                                        :to-editor (text-mode/make-editor)}
                                ::close-fn
                                (fn [editor]
-                                 (text-mode/editor-finish-search-forward editor))})
+                                 (text-mode/editor-finish-search editor))})
                           ui (assoc ui :adjust-height
                                     (fn [height]
                                       (max 0 (- height (ui/height ui)))))]
