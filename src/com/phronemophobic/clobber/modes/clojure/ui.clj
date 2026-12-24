@@ -1167,9 +1167,16 @@
                                      (:status status))
                                status-bar (if (string? view)
                                             (para/paragraph view nil {:paragraph-style/text-style (:base-style editor)})
-                                            view)]
+                                            view)
+                               
+                               base-style (:base-style editor)
+                               row-height (* (:text-style/height base-style)
+                                             (:text-style/font-size base-style))]
                            (ui/translate 0
-                                         height
+                                         (- height
+                                            (max 0 
+                                                 (- (ui/height status-bar)
+                                                    row-height)))
                                          status-bar))))
 
           body [(when focused?
