@@ -1513,6 +1513,7 @@
     (dispatch! :com.phronemophobic.easel.fidgit/show-unified-diff
                {:source (slurp f)
                 :target (-> editor :rope str)
+                :fname (:file editor)
                 :mode :clojure})))
 
 
